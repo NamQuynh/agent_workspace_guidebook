@@ -1,0 +1,18 @@
+id: gate_3_workspace_design_readiness
+type: gate
+version: 1.0.0
+status: active
+title: Workspace design readiness
+summary: Kiểm tra thiết kế agent workspace không vượt quá ranh giới an toàn.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+criteria:
+  - Vai trò agent được mô tả bằng trách nhiệm vận hành cụ thể.
+  - Có cấu trúc workspace, input, output và handoff.
+  - Có human review trước khi báo cáo được gửi đi.
+decisions:
+  - continue
+  - simplify
+  - redesign

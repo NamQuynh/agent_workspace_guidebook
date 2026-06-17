@@ -1,0 +1,28 @@
+patterns:
+  program_overview:
+    use: Explain the whole guidebook journey.
+    required: [title, summary, navigation_items]
+  stage_overview:
+    use: Explain one stage of the method.
+    required: [outcome, step_refs]
+  step_workspace:
+    use: Guide one actionable step.
+    required: [objective, input, process, output]
+  oipo_block:
+    use: Show Objective, Input, Process, Output.
+    required: [objective, input, process, output]
+  quality_gate:
+    use: Keep pass criteria visible.
+    required: [criteria]
+  prompt_card:
+    use: Provide a reusable prompt tied to one action.
+    required: [purpose, prompt, checks]
+  good_weak_compare:
+    use: Contrast a useful artifact with a weak artifact.
+    required: [good, weak, rationale]
+  checklist:
+    use: Show readiness or review items.
+    required: [items]
+  download_card:
+    use: Link a static template file inside the instance root.
+    required: [label, path]

@@ -1,0 +1,20 @@
+id: stage_2_map_bi_context
+type: stage
+version: 1.0.0
+status: active
+title: Map bối cảnh BI
+summary: Làm rõ nguồn dữ liệu, luồng báo cáo hiện tại, rủi ro chất lượng và điểm nghẽn.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+outcome: Có bản đồ context đủ để thiết kế agent mà không yêu cầu người dùng nhập dữ liệu thật vào app.
+step_refs:
+  - s2_source_inventory
+  - s2_current_reporting_flow
+  - s2_quality_risks
+gate_refs:
+  - gate_2_context_readiness
+patterns:
+  - stage_overview
+  - quality_gate

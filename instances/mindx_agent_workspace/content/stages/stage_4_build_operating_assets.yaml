@@ -1,0 +1,20 @@
+id: stage_4_build_operating_assets
+type: stage
+version: 1.0.0
+status: active
+title: Xây tài sản vận hành
+summary: Chuẩn hóa source pack, report template, prompt, SOP và checklist dùng hàng tuần.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+outcome: Có bộ tài sản vận hành tối thiểu để agent hỗ trợ chu kỳ báo cáo BI hàng tuần.
+step_refs:
+  - s4_source_pack
+  - s4_report_template
+  - s4_prompt_and_sop
+gate_refs:
+  - gate_4_asset_readiness
+patterns:
+  - stage_overview
+  - quality_gate

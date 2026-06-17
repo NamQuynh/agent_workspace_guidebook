@@ -1,0 +1,20 @@
+id: stage_5_validate_weekly_run
+type: stage
+version: 1.0.0
+status: active
+title: Kiểm chứng tuần chạy thử
+summary: Chạy thử end-to-end, kiểm tra chất lượng, và xác định đường xử lý ngoại lệ.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+outcome: Có bằng chứng rằng workspace có thể hỗ trợ một tuần báo cáo nội bộ mà vẫn có human review.
+step_refs:
+  - s5_dry_run
+  - s5_quality_check
+  - s5_escalation_path
+gate_refs:
+  - gate_5_validation_readiness
+patterns:
+  - stage_overview
+  - quality_gate

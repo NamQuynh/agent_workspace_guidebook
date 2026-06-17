@@ -1,0 +1,30 @@
+[project]
+name = "agent-workspace-guidebook"
+version = "0.1.0"
+description = "Reusable Streamlit guidebook engine for building agent workspaces."
+requires-python = ">=3.11"
+dependencies = [
+  "streamlit>=1.46,<2",
+  "PyYAML>=6.0,<7",
+  "jsonschema>=4.22,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

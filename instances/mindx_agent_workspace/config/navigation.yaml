@@ -1,0 +1,67 @@
+items:
+  - id: overview
+    label: Bắt đầu
+    route: overview
+    page_type: program_overview
+    content_ref: null
+    children:
+      - stage_1_define_operating_mission
+      - stage_2_map_bi_context
+      - stage_3_design_agent_workspace
+      - stage_4_build_operating_assets
+      - stage_5_validate_weekly_run
+      - stage_6_operate_and_improve
+  - id: stage_1_define_operating_mission
+    label: Xác định nhiệm vụ vận hành
+    route: stages/define-operating-mission
+    page_type: stage_overview
+    content_ref: stage_1_define_operating_mission
+    children:
+      - s1_business_outcome
+      - s1_reporting_cadence
+      - s1_decision_users
+  - id: stage_2_map_bi_context
+    label: Map bối cảnh BI
+    route: stages/map-bi-context
+    page_type: stage_overview
+    content_ref: stage_2_map_bi_context
+    children:
+      - s2_source_inventory
+      - s2_current_reporting_flow
+      - s2_quality_risks
+  - id: stage_3_design_agent_workspace
+    label: Thiết kế Agent Workspace
+    route: stages/design-agent-workspace
+    page_type: stage_overview
+    content_ref: stage_3_design_agent_workspace
+    children:
+      - s3_agent_role_boundary
+      - s3_workspace_structure
+      - s3_human_review_model
+  - id: stage_4_build_operating_assets
+    label: Xây tài sản vận hành
+    route: stages/build-operating-assets
+    page_type: stage_overview
+    content_ref: stage_4_build_operating_assets
+    children:
+      - s4_source_pack
+      - s4_report_template
+      - s4_prompt_and_sop
+  - id: stage_5_validate_weekly_run
+    label: Kiểm chứng tuần chạy thử
+    route: stages/validate-weekly-run
+    page_type: stage_overview
+    content_ref: stage_5_validate_weekly_run
+    children:
+      - s5_dry_run
+      - s5_quality_check
+      - s5_escalation_path
+  - id: stage_6_operate_and_improve
+    label: Vận hành và cải tiến
+    route: stages/operate-and-improve
+    page_type: stage_overview
+    content_ref: stage_6_operate_and_improve
+    children:
+      - s6_weekly_cycle
+      - s6_retrospective_metrics
+      - s6_scale_governance

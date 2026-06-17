@@ -1,0 +1,18 @@
+id: gate_6_operating_readiness
+type: gate
+version: 1.0.0
+status: active
+title: Operating readiness
+summary: Kiểm tra workspace đủ điều kiện vận hành lặp lại.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+criteria:
+  - Có owner cho chu kỳ tuần.
+  - Có metric theo dõi giá trị và chất lượng.
+  - Có lịch review và cách cập nhật workspace.
+decisions:
+  - operate
+  - improve
+  - retire

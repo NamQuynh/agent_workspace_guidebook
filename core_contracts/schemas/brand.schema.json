@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Guidebook Brand Pack",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "status",
+    "source",
+    "guideline_reference",
+    "identity",
+    "typography",
+    "colors",
+    "layout",
+    "components"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "version": { "type": "string", "minLength": 1 },
+    "status": {
+      "enum": ["draft", "review", "active", "pending_content", "deprecated"]
+    },
+    "source": { "type": "string", "minLength": 1 },
+    "guideline_reference": { "type": "string", "minLength": 1 },
+    "identity": {
+      "type": "object",
+      "required": ["organization_name", "product_name"],
+      "properties": {
+        "organization_name": { "type": "string", "minLength": 1 },
+        "product_name": { "type": "string", "minLength": 1 },
+        "logo_path": { "type": ["string", "null"] },
+        "favicon_path": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "typography": {
+      "type": "object",
+      "required": ["heading_font", "body_font", "fallback_font", "base_size_px"],
+      "properties": {
+        "heading_font": { "type": "string", "minLength": 1 },
+        "body_font": { "type": "string", "minLength": 1 },
+        "fallback_font": { "type": "string", "minLength": 1 },
+        "base_size_px": { "type": "integer", "minimum": 16, "maximum": 22 },
+        "heading_scale": { "type": "number", "minimum": 1.1, "maximum": 1.6 }
+      },
+      "additionalProperties": false
+    },
+    "colors": {
+      "type": "object",
+      "required": ["primary", "background", "surface", "text", "muted_text", "border"],
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": ["content_max_width_px", "density"],
+      "properties": {
+        "content_max_width_px": { "type": "integer", "minimum": 720, "maximum": 1440 },
+        "density": { "enum": ["comfortable", "compact"] }
+      },
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "object",
+      "required": ["card_variant", "gate_variant", "cta_variant"],
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": false
+}

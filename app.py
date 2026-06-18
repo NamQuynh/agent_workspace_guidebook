@@ -22,6 +22,7 @@ def main() -> None:
     apply_brand(brand)
 
     options = page_options(instance)
+    st.sidebar.markdown(f"**{brand['identity']['product_name']}**")
     selected = st.sidebar.radio("Điều hướng", list(options), format_func=options.get)
     match page_kind(instance, selected):
         case "overview":

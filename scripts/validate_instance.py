@@ -1,16 +1,23 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 from typing import Any
 
-import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.content_io import (  # noqa: E402
+    ContentFormatError,
+    read_json_mapping,
+    read_markdown_with_frontmatter,
+    read_yaml_mapping,
+)
+
 SCHEMA_DIR = ROOT / "core_contracts" / "schemas"
 PATTERN_REGISTRY = ROOT / "core_contracts" / "pattern_registry.yaml"
 PRODUCTION_BLOCKED_STATUSES = {"draft", "pending_content"}
@@ -20,38 +27,8 @@ class ValidationFailure(Exception):
     pass
 
 
-def read_yaml(path: Path) -> dict[str, Any]:
-    with path.open("r", encoding="utf-8") as handle:
-        data = yaml.safe_load(handle) or {}
-    if not isinstance(data, dict):
-        raise ValidationFailure(f"{path} must contain a mapping")
-    return data
-
-
-def read_json(path: Path) -> dict[str, Any]:
-    with path.open("r", encoding="utf-8") as handle:
-        data = json.load(handle)
-    if not isinstance(data, dict):
-        raise ValidationFailure(f"{path} must contain a JSON object")
-    return data
-
-
-def read_markdown_frontmatter(path: Path) -> dict[str, Any]:
-    text = path.read_text(encoding="utf-8")
-    if not text.startswith("---\n"):
-        raise ValidationFailure(f"{path} is missing YAML frontmatter")
-    end_marker = text.find("\n---", 4)
-    if end_marker == -1:
-        raise ValidationFailure(f"{path} has unclosed YAML frontmatter")
-    frontmatter = text[4:end_marker]
-    data = yaml.safe_load(frontmatter) or {}
-    if not isinstance(data, dict):
-        raise ValidationFailure(f"{path} frontmatter must contain a mapping")
-    return data
-
-
 def validate_schema(name: str, data: dict[str, Any]) -> None:
-    schema = read_json(SCHEMA_DIR / f"{name}.schema.json")
+    schema = read_json_mapping(SCHEMA_DIR / f"{name}.schema.json")
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     errors = sorted(validator.iter_errors(data), key=lambda error: list(error.path))
     if errors:
@@ -93,10 +70,10 @@ def validate_instance(instance_root: Path, mode: str) -> list[str]:
 
     messages: list[str] = []
 
-    program = read_yaml(instance_root / "config" / "program.yaml")
-    navigation = read_yaml(instance_root / "config" / "navigation.yaml")
-    brand = read_yaml(instance_root / "brand" / "brand.yaml")
-    patterns = read_yaml(PATTERN_REGISTRY).get("patterns", {})
+    program = read_yaml_mapping(instance_root / "config" / "program.yaml")
+    navigation = read_yaml_mapping(instance_root / "config" / "navigation.yaml")
+    brand = read_yaml_mapping(instance_root / "brand" / "brand.yaml")
+    patterns = read_yaml_mapping(PATTERN_REGISTRY).get("patterns", {})
     pattern_ids = set(patterns.keys())
 
     validate_schema("program", program)
@@ -113,9 +90,9 @@ def validate_instance(instance_root: Path, mode: str) -> list[str]:
     gate_files = collect_yaml_files(instance_root / "content" / "gates")
     step_files = collect_step_files(instance_root / "content" / "steps")
 
-    stages = {path: read_yaml(path) for path in stage_files}
-    gates = {path: read_yaml(path) for path in gate_files}
-    steps = {path: read_markdown_frontmatter(path) for path in step_files}
+    stages = {path: read_yaml_mapping(path) for path in stage_files}
+    gates = {path: read_yaml_mapping(path) for path in gate_files}
+    steps = {path: read_markdown_with_frontmatter(path)[0] for path in step_files}
 
     for path, data in stages.items():
         validate_schema("stage", data)
@@ -201,7 +178,7 @@ def main() -> int:
 
     try:
         messages = validate_instance(args.instance, args.mode)
-    except ValidationFailure as exc:
+    except (ContentFormatError, ValidationFailure) as exc:
         print(f"validation failed:\n{exc}", file=sys.stderr)
         return 1
 

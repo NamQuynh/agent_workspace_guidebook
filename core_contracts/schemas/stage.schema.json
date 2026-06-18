@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Guidebook Stage",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "version",
+    "status",
+    "title",
+    "summary",
+    "source",
+    "owner",
+    "last_updated",
+    "review_required",
+    "outcome",
+    "step_refs",
+    "gate_refs"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "type": { "const": "stage" },
+    "version": { "type": "string", "minLength": 1 },
+    "status": {
+      "enum": ["draft", "review", "active", "pending_content", "deprecated"]
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "owner": { "type": "string", "minLength": 1 },
+    "last_updated": { "type": "string", "format": "date" },
+    "review_required": { "type": "boolean" },
+    "outcome": { "type": "string", "minLength": 1 },
+    "step_refs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "gate_refs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "patterns": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

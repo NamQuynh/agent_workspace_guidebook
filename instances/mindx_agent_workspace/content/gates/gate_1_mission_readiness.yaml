@@ -1,0 +1,18 @@
+id: gate_1_mission_readiness
+type: gate
+version: 1.0.0
+status: active
+title: Mission readiness
+summary: Kiểm tra nhiệm vụ vận hành đã đủ rõ để tiếp tục map context.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+criteria:
+  - Biết báo cáo hàng tuần phục vụ quyết định nào.
+  - Biết người nhận chính và người chịu trách nhiệm review.
+  - Biết cadence, deadline và phạm vi không làm.
+decisions:
+  - continue
+  - narrow_scope
+  - pause

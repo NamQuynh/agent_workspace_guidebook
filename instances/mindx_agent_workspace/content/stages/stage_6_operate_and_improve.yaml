@@ -1,0 +1,20 @@
+id: stage_6_operate_and_improve
+type: stage
+version: 1.0.0
+status: active
+title: Vận hành và cải tiến
+summary: Đưa workspace vào nhịp tuần, đo giá trị, ghi bài học và quyết định mở rộng.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+outcome: Có operating rhythm để duy trì agent workspace và cải tiến theo dữ liệu phản hồi.
+step_refs:
+  - s6_weekly_cycle
+  - s6_retrospective_metrics
+  - s6_scale_governance
+gate_refs:
+  - gate_6_operating_readiness
+patterns:
+  - stage_overview
+  - quality_gate

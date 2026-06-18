@@ -1,0 +1,18 @@
+id: gate_5_validation_readiness
+type: gate
+version: 1.0.0
+status: active
+title: Validation readiness
+summary: Kiểm tra tuần chạy thử đủ bằng chứng để chuyển sang vận hành.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+criteria:
+  - Dry run hoàn tất với input mô phỏng hoặc dữ liệu được phép.
+  - Có lỗi, correction và quyết định xử lý.
+  - Reviewer xác nhận không có điểm rủi ro nghiêm trọng.
+decisions:
+  - operate
+  - fix_and_retry
+  - stop

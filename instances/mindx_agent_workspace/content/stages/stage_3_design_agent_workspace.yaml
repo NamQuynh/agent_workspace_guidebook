@@ -1,0 +1,20 @@
+id: stage_3_design_agent_workspace
+type: stage
+version: 1.0.0
+status: active
+title: Thiết kế Agent Workspace
+summary: Xác định vai trò agent, cấu trúc workspace, ranh giới trách nhiệm và reviewer.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+outcome: Có thiết kế workspace đủ rõ để triển khai trong công cụ riêng mà không phụ thuộc app guidebook.
+step_refs:
+  - s3_agent_role_boundary
+  - s3_workspace_structure
+  - s3_human_review_model
+gate_refs:
+  - gate_3_workspace_design_readiness
+patterns:
+  - stage_overview
+  - quality_gate

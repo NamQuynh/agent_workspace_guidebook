@@ -1,0 +1,18 @@
+id: gate_2_context_readiness
+type: gate
+version: 1.0.0
+status: active
+title: Context readiness
+summary: Kiểm tra bối cảnh BI đủ rõ để thiết kế workspace.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+criteria:
+  - Có danh mục nguồn dữ liệu hoặc artifact đầu vào.
+  - Có luồng báo cáo hiện tại và điểm nghẽn chính.
+  - Có rủi ro chất lượng và quy tắc bảo mật dữ liệu.
+decisions:
+  - continue
+  - clarify_sources
+  - pause

@@ -1,0 +1,20 @@
+id: stage_1_define_operating_mission
+type: stage
+version: 1.0.0
+status: active
+title: Xác định nhiệm vụ vận hành
+summary: Chốt lý do cần Agent Workspace và phạm vi vận hành báo cáo BI hàng tuần.
+source: docs/CONTENT_STRATEGY.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+outcome: Có operating mission rõ, biết báo cáo phục vụ quyết định nào, ai dùng, nhịp tuần ra sao.
+step_refs:
+  - s1_business_outcome
+  - s1_reporting_cadence
+  - s1_decision_users
+gate_refs:
+  - gate_1_mission_readiness
+patterns:
+  - stage_overview
+  - quality_gate

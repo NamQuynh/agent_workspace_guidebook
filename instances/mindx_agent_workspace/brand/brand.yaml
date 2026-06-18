@@ -1,0 +1,35 @@
+id: mindx_agent_workspace_brand
+version: 1.0.0
+status: active
+source: MindX Brand Guideline Spring 2026 summary; source PDF not committed
+guideline_reference: brand/brand_guideline.md
+identity:
+  organization_name: MindX
+  product_name: Agent Workspace Building Guidebook
+  logo_path: null
+  favicon_path: null
+typography:
+  heading_font: DT Phudu
+  body_font: SVN-Gilroy
+  fallback_font: system-ui
+  base_size_px: 18
+  heading_scale: 1.22
+colors:
+  primary: "#E31F26"
+  primary_dark: "#B9151B"
+  secondary: "#2C2A2B"
+  background: "#FFFFFF"
+  surface: "#F7F7F8"
+  text: "#2C2A2B"
+  muted_text: "#666666"
+  border: "#D9D9DE"
+  success: "#087443"
+  warning: "#B45309"
+  danger: "#E31F26"
+layout:
+  content_max_width_px: 1180
+  density: comfortable
+components:
+  card_variant: clean
+  gate_variant: prominent
+  cta_variant: red_primary

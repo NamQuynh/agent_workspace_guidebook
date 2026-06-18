@@ -1,0 +1,29 @@
+id: mindx_agent_workspace
+version: 1.0.0
+status: active
+title: Agent Workspace Building Guidebook
+summary: Hướng dẫn xây dựng Agent Workspace qua ví dụ vận hành báo cáo BI nội bộ định kỳ hàng tuần.
+source: docs/PRODUCT_CONTRACT.md
+owner: MindX product owner
+last_updated: "2026-06-17"
+review_required: true
+audiences:
+  - business owners
+  - operations teams
+  - BI/reporting coordinators
+  - agent workspace builders
+capabilities:
+  stages: true
+  gates: true
+  oipo: true
+  examples: true
+  prompts: true
+  downloads: false
+  glossary: true
+labels:
+  stage: Giai đoạn
+  step: Bước
+  gate: Cổng chất lượng
+  agent_workspace: Agent Workspace
+  bi: BI
+default_route: overview

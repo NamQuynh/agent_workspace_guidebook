@@ -19,6 +19,7 @@ def brand_css(brand: dict[str, Any]) -> str:
     .main .block-container {{
       max-width: {layout["content_max_width_px"]}px;
       padding-top: 2rem;
+      padding-bottom: 4rem;
     }}
     h1, h2, h3 {{
       font-family: "{typography["heading_font"]}", "{typography["fallback_font"]}", sans-serif;
@@ -33,11 +34,44 @@ def brand_css(brand: dict[str, Any]) -> str:
       padding: 1rem 1.2rem;
       margin: 1rem 0;
     }}
-    .stage-pill {{
+    .awgb-card {{
       border: 1px solid var(--brand-border);
       border-radius: 6px;
-      padding: 0.5rem 0.7rem;
-      margin: 0.25rem 0;
+      padding: 1rem;
+      margin: 0.75rem 0;
+      background: #FFFFFF;
+    }}
+    .awgb-card strong {{
+      color: var(--brand-text);
+    }}
+    .awgb-eyebrow {{
+      color: var(--brand-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }}
+    .awgb-muted {{
+      color: var(--brand-muted);
+    }}
+    .awgb-oipo {{
+      border-top: 4px solid var(--brand-primary);
+      min-height: 11rem;
+    }}
+    .awgb-gate {{
+      border: 1px solid var(--brand-primary);
+      border-left: 8px solid var(--brand-primary);
+      background: #FFF7F7;
+      border-radius: 6px;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+    }}
+    .awgb-step-index {{
+      display: inline-block;
+      min-width: 2rem;
+      color: var(--brand-primary);
+      font-weight: 700;
     }}
     </style>
     """

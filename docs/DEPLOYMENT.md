@@ -9,13 +9,16 @@ Streamlit Cloud public deployment from GitHub.
 - Repository: `NamQuynh/agent_workspace_guidebook`
 - Branch: `main`
 - Main file path: `app.py`
-- Python dependencies: `pyproject.toml`
+- Python dependencies: `requirements.txt`
 - Environment variable:
 
 ```text
 GUIDEBOOK_INSTANCE=mindx_agent_workspace
 GUIDEBOOK_ENV=production
 ```
+
+`pyproject.toml` is kept for local development and CI. `requirements.txt` is
+the production install contract for Streamlit Cloud.
 
 ## Public Safety
 

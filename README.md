@@ -82,3 +82,23 @@ python scripts/validate_instance.py instances/mindx_agent_workspace --mode produ
 
 Draft or pending content must not pass production validation unless the build
 explicitly allows it in a future release process.
+
+## Streamlit Cloud
+
+Use these deployment settings:
+
+```text
+Repository: NamQuynh/agent_workspace_guidebook
+Branch: main
+Main file path: app.py
+```
+
+Set environment variables in Streamlit Cloud secrets or app settings:
+
+```text
+GUIDEBOOK_INSTANCE=mindx_agent_workspace
+GUIDEBOOK_ENV=production
+```
+
+`requirements.txt` is included for Streamlit Cloud dependency installation.
+`pyproject.toml` remains the local development and CI contract.
